@@ -205,7 +205,7 @@ export default function Hero() {
             transition={{ delay: 1.35, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
             className="mt-10 flex flex-wrap gap-3"
           >
-            <Btn href={LINKS.resume} newTab icon={<Download size={14} />}>
+            <Btn href={LINKS.resume} icon={<Download size={14} />}>
               Download Resume
             </Btn>
             <Btn
@@ -311,20 +311,16 @@ export default function Hero() {
                 }}
               />
               <motion.span
-  key={ripple}
-  className="pointer-events-none absolute inset-0"
-  initial={{ opacity: 0 }}
-  animate={
-    ripple
-      ? { opacity: 0, scale: 2.2 }
-      : { opacity: 0 }
-  }
-  transition={{ duration: 1 }}
-  style={{
-    background:
-      "radial-gradient(circle, var(--accent), transparent 60%)",
-  }}
-/>
+                key={ripple}
+                className="pointer-events-none absolute inset-0"
+                initial={{ opacity: 0 }}
+                animate={ripple ? { opacity: 0, scale: 2.2 } : { opacity: 0 }}
+                transition={{ duration: 1 }}
+                style={{
+                  background:
+                    "radial-gradient(circle, var(--accent), transparent 60%)",
+                }}
+              />
             </motion.div>
           </motion.div>
         </motion.div>

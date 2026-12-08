@@ -218,7 +218,6 @@ export default function Contact() {
             </Btn>
             <Btn
               href={LINKS.resume}
-              newTab
               variant="ghost"
               icon={<FileText size={14} />}
             >
