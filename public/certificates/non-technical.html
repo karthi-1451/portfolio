@@ -3,24 +3,1754 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Non Technical Certificates — P Karthi</title>
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
+    <title>P Karthi — Non-Technical Certificates</title>
+
     <style>
-      :root { --accent:#ECB914; }
-      * { box-sizing:border-box; }
-      body { margin:0; min-height:100vh; display:grid; place-items:center; background:radial-gradient(120% 90% at 50% 0%, #181818, #050505 60%); color:#ECECEC; font-family:"DM Mono",monospace; text-align:center; padding:2rem; animation:fade .8s ease both; }
-      @keyframes fade { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:none} }
-      h1 { font-family:"Syne",sans-serif; font-size:clamp(2rem,7vw,4rem); font-weight:800; letter-spacing:-.03em; margin:0 0 1rem; }
-      p { color:#9a9a9f; font-size:13px; max-width:34rem; line-height:1.9; }
-      a { margin-top:2rem; display:inline-block; text-decoration:none; color:#050505; background:var(--accent); padding:.9rem 2rem; border-radius:999px; font-size:11px; letter-spacing:.18em; text-transform:uppercase; transition:transform .4s, box-shadow .4s; }
-      a:hover { transform:translateY(-3px); box-shadow:0 16px 40px -14px var(--accent); }
+      @import url("https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap");
+
+      /* =========================================================
+           THEME VARIABLES
+        ========================================================= */
+
+      :root {
+        --bg: #f4efe7;
+        --bg-2: #eee5d8;
+        --navy: #e9dfd1;
+        --navy-deep: #e5d9ca;
+        --charcoal: #f0e8dc;
+        --graphite: #ece2d5;
+
+        --card: rgba(255, 255, 255, 0.42);
+        --card-strong: rgba(255, 255, 255, 0.64);
+
+        --border: rgba(91, 63, 42, 0.16);
+        --border-strong: rgba(91, 63, 42, 0.28);
+
+        --accent: #b8743f;
+        --accent-soft: #d89355;
+        --accent3: #9a4c2d;
+        --lava: #c85b3d;
+        --glow: rgba(184, 116, 63, 0.16);
+
+        --text: #382317;
+        --text-dim: #806e60;
+        --muted: #9a8777;
+
+        --shadow: 0 18px 55px rgba(65, 43, 28, 0.1);
+
+        --nav-bg: rgba(255, 250, 243, 0.72);
+      }
+
+      html.dark {
+        --bg: #0a0a0f;
+        --bg-2: #0f0f18;
+        --navy: #0b0d18;
+        --navy-deep: #090a11;
+        --charcoal: #0c0c11;
+        --graphite: #11111a;
+
+        --card: rgba(20, 20, 31, 0.58);
+        --card-strong: rgba(25, 25, 37, 0.78);
+
+        --border: rgba(255, 255, 255, 0.12);
+        --border-strong: rgba(255, 255, 255, 0.22);
+
+        --accent: #ecb914;
+        --accent-soft: #f1ca4d;
+        --accent3: #c9110b;
+        --lava: #c9110b;
+        --glow: rgba(124, 109, 250, 0.18);
+
+        --text: #f0f0f2;
+        --text-dim: #9a9aa6;
+        --muted: #707080;
+
+        --shadow: 0 20px 70px rgba(0, 0, 0, 0.34);
+
+        --nav-bg: rgba(17, 18, 27, 0.72);
+      }
+
+      /* =========================================================
+           RESET
+        ========================================================= */
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background: var(--bg);
+      }
+
+      body {
+        min-height: 100vh;
+        overflow-x: hidden;
+        color: var(--text);
+        font-family: "DM Mono", monospace;
+        background:
+          radial-gradient(1000px 620px at 12% 4%, var(--glow), transparent 72%),
+          radial-gradient(
+            850px 600px at 94% 90%,
+            color-mix(in srgb, var(--lava) 14%, transparent),
+            transparent 72%
+          ),
+          linear-gradient(
+            180deg,
+            var(--navy) 0%,
+            var(--bg) 45%,
+            var(--bg-2) 100%
+          );
+        transition:
+          background 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+          color 0.35s ease;
+        cursor: none;
+      }
+
+      /* =========================================================
+           BACKGROUND GRID
+        ========================================================= */
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 9000;
+        opacity: 0.34;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      }
+
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: -3;
+        background-image:
+          linear-gradient(
+            to right,
+            color-mix(in srgb, var(--border) 48%, transparent) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            to bottom,
+            color-mix(in srgb, var(--border) 48%, transparent) 1px,
+            transparent 1px
+          );
+        background-size: 58px 58px;
+        mask-image: radial-gradient(
+          ellipse 85% 78% at 50% 45%,
+          black 30%,
+          transparent 100%
+        );
+      }
+
+      /* =========================================================
+           AMBIENT GLOWS
+        ========================================================= */
+
+      .page-glow {
+        position: fixed;
+        pointer-events: none;
+        border-radius: 999px;
+        filter: blur(90px);
+        z-index: -2;
+        opacity: 0.55;
+      }
+
+      .page-glow.one {
+        width: 520px;
+        height: 520px;
+        left: -180px;
+        top: 90px;
+        background: color-mix(in srgb, var(--glow) 95%, transparent);
+      }
+
+      .page-glow.two {
+        width: 480px;
+        height: 480px;
+        right: -150px;
+        bottom: 40px;
+        background: color-mix(in srgb, var(--lava) 24%, transparent);
+      }
+
+      /* =========================================================
+           CUSTOM CURSOR (MATCHES Cursor.tsx)
+        ========================================================= */
+
+      #custom-cursor {
+        pointer-events: none;
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        opacity: 0;
+        transition: opacity 300ms;
+      }
+
+      #cursor-ring {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 34px;
+        height: 34px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 9999px;
+        border: 1px solid var(--accent);
+        background: transparent;
+        box-shadow: 0 0 26px -6px var(--accent);
+        transition:
+          width 380ms cubic-bezier(0.16, 1, 0.3, 1),
+          height 380ms cubic-bezier(0.16, 1, 0.3, 1),
+          background 380ms,
+          border-color 380ms;
+      }
+
+      #cursor-label {
+        font-size: 9px;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--accent);
+      }
+
+      #cursor-dot {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 5px;
+        height: 5px;
+        border-radius: 9999px;
+        background: var(--accent);
+        transition: opacity 300ms;
+      }
+
+      /* =========================================================
+           NAVIGATION
+        ========================================================= */
+
+      .portfolio-nav-wrap {
+        position: fixed;
+        inset: 0 0 auto;
+        z-index: 9990;
+        display: flex;
+        justify-content: center;
+        padding: 20px 16px 0;
+        transition: padding 500ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .portfolio-nav-wrap.shrunk {
+        padding-top: 10px;
+      }
+
+      .portfolio-nav {
+        width: 100%;
+        max-width: 1280px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 56px;
+        padding: 12px 14px 12px 24px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: var(--nav-bg);
+        backdrop-filter: blur(18px) saturate(125%);
+        -webkit-backdrop-filter: blur(18px) saturate(125%);
+        transition:
+          padding 500ms cubic-bezier(0.16, 1, 0.3, 1),
+          box-shadow 500ms cubic-bezier(0.16, 1, 0.3, 1),
+          background 350ms;
+      }
+
+      .portfolio-nav-wrap.shrunk .portfolio-nav {
+        padding: 8px 10px 8px 20px;
+        box-shadow: var(--shadow);
+      }
+
+      .nav-brand {
+        border: 0;
+        background: transparent;
+        color: var(--text);
+        font-family: "Syne", sans-serif;
+        font-size: 14px;
+        font-weight: 800;
+        letter-spacing: 0.2em;
+        text-decoration: none;
+        cursor: none;
+      }
+
+      .nav-brand span {
+        color: var(--accent);
+      }
+
+      .nav-page {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        color: var(--text-dim);
+        font-family: "DM Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      .nav-page strong {
+        color: var(--accent);
+        font-weight: 500;
+      }
+
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      /* =========================================================
+           BACK BUTTON
+        ========================================================= */
+
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 10px 17px;
+        border-radius: 999px;
+        border: 1px solid var(--border-strong);
+        color: var(--text);
+        background: var(--card);
+        font-family: "DM Mono", monospace;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        text-decoration: none;
+        cursor: none;
+        transition:
+          transform 400ms cubic-bezier(0.16, 1, 0.3, 1),
+          color 300ms,
+          border-color 300ms,
+          background 300ms;
+      }
+
+      .back-btn:hover {
+        transform: translateY(-1px);
+        color: var(--accent);
+        border-color: var(--accent);
+        background: color-mix(in srgb, var(--accent) 7%, transparent);
+      }
+
+      /* =========================================================
+           THEME TOGGLE
+        ========================================================= */
+
+      .theme-toggle {
+        position: relative;
+        width: 62px;
+        height: 36px;
+        padding: 4px;
+        margin-right: 2px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: linear-gradient(120deg, var(--card), transparent);
+        cursor: none;
+      }
+
+      .theme-thumb {
+        width: 26px;
+        height: 26px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 999px;
+        color: var(--bg);
+        background: linear-gradient(140deg, var(--accent), var(--accent-soft));
+        box-shadow: 0 8px 22px -12px var(--glow);
+        transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      html.light .theme-thumb {
+        transform: translateX(26px) rotate(180deg);
+      }
+
+      .theme-icon {
+        width: 14px;
+        height: 14px;
+        display: block;
+      }
+
+      /* =========================================================
+           PAGE CONTAINER
+        ========================================================= */
+
+      .container {
+        position: relative;
+        width: 100%;
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 128px 32px 90px;
+      }
+
+      /* =========================================================
+           HEADER
+        ========================================================= */
+
+      .header {
+        position: relative;
+        margin-bottom: 28px;
+        padding: 38px 42px 36px;
+        border: 1px solid var(--border);
+        border-radius: 32px;
+        background: var(--card);
+        backdrop-filter: blur(18px) saturate(120%);
+        -webkit-backdrop-filter: blur(18px) saturate(120%);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+
+      .header::after {
+        content: "";
+        position: absolute;
+        left: 42px;
+        right: 42px;
+        bottom: 0;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          var(--accent),
+          var(--lava),
+          transparent
+        );
+      }
+
+      .header-code {
+        margin-bottom: 16px;
+        color: var(--text-dim);
+        font-family: "DM Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.35em;
+        text-transform: uppercase;
+      }
+
+      .header-code span {
+        color: var(--accent);
+      }
+
+      h1 {
+        color: var(--text);
+        font-family: "Syne", sans-serif;
+        font-size: clamp(2.8rem, 7vw, 5.4rem);
+        font-weight: 800;
+        line-height: 0.95;
+        letter-spacing: -0.045em;
+      }
+
+      h1 .highlight {
+        color: var(--accent);
+        font-style: normal;
+      }
+
+      .header-description {
+        max-width: 700px;
+        margin-top: 20px;
+        color: var(--text-dim);
+        font-family: "DM Mono", monospace;
+        font-size: 13px;
+        line-height: 1.85;
+      }
+
+      /* =========================================================
+           STATS
+        ========================================================= */
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        max-width: 720px;
+        margin: 22px 0 30px;
+      }
+
+      .stat-item {
+        position: relative;
+        padding: 18px 20px;
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        background: var(--card);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        overflow: hidden;
+        transition:
+          transform 500ms cubic-bezier(0.16, 1, 0.3, 1),
+          border-color 300ms,
+          background 300ms;
+      }
+
+      .stat-item::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 42%;
+        height: 1px;
+        background: linear-gradient(90deg, var(--accent), transparent);
+      }
+
+      .stat-item:hover {
+        transform: translateY(-4px);
+        border-color: var(--border-strong);
+        background: var(--card-strong);
+      }
+
+      .stat-number {
+        color: var(--accent);
+        font-family: "Syne", sans-serif;
+        font-size: 27px;
+        font-weight: 800;
+        line-height: 1;
+      }
+
+      .stat-label {
+        margin-top: 7px;
+        color: var(--text-dim);
+        font-family: "DM Mono", monospace;
+        font-size: 9px;
+        line-height: 1.35;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+      }
+
+      /* =========================================================
+           FILTERS
+        ========================================================= */
+
+      .filters {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        flex-wrap: wrap;
+        margin-bottom: 30px;
+        padding: 7px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: var(--card);
+        backdrop-filter: blur(16px) saturate(120%);
+        -webkit-backdrop-filter: blur(16px) saturate(120%);
+      }
+
+      .filter-btn {
+        padding: 9px 14px;
+        border: 1px solid transparent;
+        border-radius: 999px;
+        color: var(--text-dim);
+        background: transparent;
+        font-family: "DM Mono", monospace;
+        font-size: 10px;
+        font-weight: 400;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+        cursor: none;
+        transition:
+          color 300ms,
+          background 300ms,
+          border-color 300ms,
+          transform 300ms;
+      }
+
+      .filter-btn:hover {
+        color: var(--accent);
+        border-color: var(--border);
+        background: color-mix(in srgb, var(--accent) 6%, transparent);
+        transform: translateY(-1px);
+      }
+
+      .filter-btn.active {
+        color: var(--bg);
+        border-color: transparent;
+        background: linear-gradient(120deg, var(--accent), var(--accent-soft));
+        box-shadow: 0 10px 28px -16px var(--glow);
+      }
+
+      /* =========================================================
+           CERTIFICATE GRID
+        ========================================================= */
+
+      .certificates-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+        margin-top: 10px;
+        perspective: 1000px;
+      }
+
+      /* =========================================================
+           CERTIFICATE CARD
+        ========================================================= */
+
+      .certificate-card {
+        position: relative;
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        border-radius: 28px;
+        background: var(--card);
+        backdrop-filter: blur(18px) saturate(120%);
+        -webkit-backdrop-filter: blur(18px) saturate(120%);
+        box-shadow: 0 18px 55px rgba(30, 20, 12, 0.055);
+        transform-style: preserve-3d;
+        transition:
+          transform 500ms cubic-bezier(0.16, 1, 0.3, 1),
+          border-color 350ms,
+          box-shadow 500ms,
+          background 350ms;
+      }
+
+      .certificate-card::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        z-index: 3;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          var(--accent),
+          var(--accent-soft),
+          var(--lava)
+        );
+      }
+
+      .certificate-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        border-radius: inherit;
+        background: radial-gradient(
+          360px circle at var(--mx, 50%) var(--my, 50%),
+          color-mix(in srgb, var(--glow) 85%, transparent),
+          transparent 66%
+        );
+        opacity: 0;
+        transition: opacity 400ms;
+      }
+
+      .certificate-card:hover {
+        border-color: var(--border-strong);
+        box-shadow: 0 25px 65px
+          color-mix(in srgb, var(--accent) 10%, transparent);
+      }
+
+      .certificate-card:hover::after {
+        opacity: 1;
+      }
+
+      /* =========================================================
+           CERTIFICATE IMAGE
+        ========================================================= */
+
+      .cert-image-placeholder {
+        position: relative;
+        width: 100%;
+        height: 225px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        background:
+          radial-gradient(
+            circle at 50% 35%,
+            color-mix(in srgb, var(--accent) 12%, transparent),
+            transparent 55%
+          ),
+          linear-gradient(
+            135deg,
+            color-mix(in srgb, var(--card-strong) 72%, transparent),
+            transparent
+          );
+        border-bottom: 1px solid var(--border);
+      }
+
+      .cert-image-placeholder::after {
+        content: "";
+        position: absolute;
+        inset: 12px;
+        border: 1px solid
+          color-mix(in srgb, var(--border-strong) 55%, transparent);
+        border-radius: 20px;
+        pointer-events: none;
+        z-index: 2;
+      }
+
+      .cert-image-placeholder img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+        position: relative;
+        z-index: 1;
+        transition:
+          transform 900ms cubic-bezier(0.16, 1, 0.3, 1),
+          filter 500ms;
+      }
+
+      .certificate-card:hover .cert-image-placeholder img {
+        transform: scale(1.035);
+      }
+
+      /* =========================================================
+           CARD CONTENT
+        ========================================================= */
+
+      .cert-content {
+        position: relative;
+        z-index: 4;
+        display: flex;
+        flex-grow: 1;
+        flex-direction: column;
+        padding: 22px;
+      }
+
+      .cert-category {
+        align-self: flex-start;
+        margin-bottom: 14px;
+        padding: 6px 10px;
+        border: 1px solid color-mix(in srgb, var(--accent) 26%, var(--border));
+        border-radius: 999px;
+        color: var(--accent);
+        background: color-mix(in srgb, var(--accent) 7%, transparent);
+        font-family: "DM Mono", monospace;
+        font-size: 9px;
+        font-weight: 500;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .cert-title {
+        min-height: 50px;
+        margin-bottom: 14px;
+        color: var(--text);
+        font-family: "Syne", sans-serif;
+        font-size: 17px;
+        font-weight: 700;
+        line-height: 1.25;
+        letter-spacing: -0.02em;
+      }
+
+      .cert-divider {
+        height: 1px;
+        margin-bottom: 13px;
+        background: var(--border);
+      }
+
+      .cert-issuer {
+        min-height: 38px;
+        margin-bottom: 16px;
+        color: var(--text-dim);
+        font-family: "DM Mono", monospace;
+        font-size: 11px;
+        line-height: 1.6;
+      }
+
+      .cert-meta {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+
+      .meta-item label {
+        display: block;
+        margin-bottom: 5px;
+        color: var(--muted);
+        font-family: "DM Mono", monospace;
+        font-size: 8px;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+
+      .meta-item span {
+        color: var(--accent);
+        font-family: "DM Mono", monospace;
+        font-size: 10px;
+        font-weight: 500;
+        line-height: 1.4;
+      }
+
+      /* =========================================================
+           BUTTONS
+        ========================================================= */
+
+      .cert-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-top: auto;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        padding: 10px 12px;
+        border-radius: 999px;
+        font-family: "DM Mono", monospace;
+        font-size: 9px;
+        font-weight: 500;
+        letter-spacing: 0.13em;
+        text-align: center;
+        text-decoration: none;
+        text-transform: uppercase;
+        cursor: none;
+        transition:
+          transform 400ms cubic-bezier(0.16, 1, 0.3, 1),
+          background 300ms,
+          border-color 300ms,
+          color 300ms,
+          box-shadow 300ms;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .btn-download {
+        border: 1px solid transparent;
+        color: var(--bg);
+        background: linear-gradient(120deg, var(--accent), var(--accent-soft));
+        box-shadow: 0 12px 30px -15px var(--glow);
+      }
+
+      .btn-download:hover {
+        box-shadow: 0 15px 35px -13px var(--glow);
+      }
+
+      .btn-view {
+        border: 1px solid var(--border-strong);
+        color: var(--text);
+        background: var(--card);
+      }
+
+      .btn-view:hover {
+        color: var(--accent);
+        border-color: var(--accent);
+        background: color-mix(in srgb, var(--accent) 7%, transparent);
+      }
+
+      /* =========================================================
+           MODAL
+        ========================================================= */
+
+      .modal {
+        position: fixed;
+        inset: 0;
+        z-index: 10000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(4, 4, 8, 0.72);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        padding: 24px;
+      }
+
+      .modal-content {
+        width: 100%;
+        max-width: 1100px;
+        height: 100%;
+        max-height: 85vh;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        position: relative;
+        padding: 0;
+        border: 1px solid var(--border-strong);
+        border-radius: 16px;
+        background: var(--bg);
+        box-shadow: var(--shadow);
+      }
+
+      .modal-header {
+        position: relative;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 24px;
+        border-bottom: 1px solid var(--border);
+        background: var(--card);
+        backdrop-filter: blur(16px) saturate(120%);
+        -webkit-backdrop-filter: blur(16px) saturate(120%);
+      }
+
+      .modal-title {
+        color: var(--accent);
+        font-family: "DM Mono", monospace;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+
+      .close-btn {
+        width: 38px;
+        height: 38px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        color: var(--text-dim);
+        background: transparent;
+        font-size: 22px;
+        line-height: 1;
+        cursor: none;
+        transition:
+          color 250ms,
+          border-color 250ms,
+          transform 250ms;
+      }
+
+      .close-btn:hover {
+        color: var(--accent);
+        border-color: var(--accent);
+        transform: rotate(6deg);
+      }
+
+      .iframe-container {
+        flex: 1;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        background: #fff;
+      }
+
+      /* =========================================================
+           EMPTY STATE
+        ========================================================= */
+
+      .empty-state {
+        padding: 80px 24px;
+        border: 1px solid var(--border);
+        border-radius: 28px;
+        color: var(--text-dim);
+        text-align: center;
+        background: var(--card);
+        backdrop-filter: blur(16px);
+      }
+
+      .empty-state p {
+        font-family: "DM Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      /* =========================================================
+           REVEAL ANIMATION
+        ========================================================= */
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(28px);
+        filter: blur(10px);
+        transition:
+          opacity 900ms cubic-bezier(0.16, 1, 0.3, 1),
+          transform 900ms cubic-bezier(0.16, 1, 0.3, 1),
+          filter 900ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+
+      /* =========================================================
+           HIDDEN
+        ========================================================= */
+
+      .hidden {
+        display: none !important;
+      }
+
+      /* =========================================================
+           SCROLLBAR
+        ========================================================= */
+
+      ::-webkit-scrollbar {
+        width: 5px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: var(--bg);
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: var(--accent);
+        border-radius: 3px;
+      }
+
+      /* =========================================================
+           MOBILE & TOUCH DEVICES
+        ========================================================= */
+
+      @media (max-width: 980px) {
+        .certificates-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .nav-page {
+          display: none;
+        }
+      }
+
+      @media (hover: none), (pointer: coarse), (max-width: 768px) {
+        body,
+        a,
+        button,
+        .filter-btn,
+        .btn {
+          cursor: auto !important;
+        }
+
+        #custom-cursor {
+          display: none !important;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .portfolio-nav-wrap {
+          padding: 10px 10px 0;
+        }
+
+        .portfolio-nav {
+          min-height: 56px;
+          padding: 9px 9px 9px 17px;
+        }
+
+        .portfolio-nav-wrap.shrunk .portfolio-nav {
+          padding: 7px 8px 7px 15px;
+        }
+
+        .back-btn {
+          padding: 9px 13px;
+          font-size: 9px;
+        }
+
+        .container {
+          padding: 94px 16px 60px;
+        }
+
+        .header {
+          padding: 28px 24px 26px;
+          border-radius: 26px;
+        }
+
+        .header::after {
+          left: 24px;
+          right: 24px;
+        }
+
+        h1 {
+          font-size: clamp(2.35rem, 12vw, 4rem);
+        }
+
+        .header-description {
+          font-size: 11px;
+        }
+
+        .stats {
+          grid-template-columns: 1fr;
+          max-width: none;
+        }
+
+        .filters {
+          border-radius: 24px;
+          padding: 6px;
+        }
+
+        .filter-btn {
+          font-size: 9px;
+          padding: 8px 11px;
+        }
+
+        .certificates-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .certificate-card {
+          border-radius: 24px;
+        }
+
+        .modal {
+          padding: 12px;
+        }
+
+        .modal-content {
+          border-radius: 12px;
+        }
+      }
     </style>
   </head>
+
   <body>
-    <main>
-      <h1>Non Technical Certificates</h1>
-      <p>Sports · Karate · Silambam · Leadership · Events.<br />This collection is being organised and will be published here shortly.</p>
-      <a href="/">← Back to portfolio</a>
+    <!-- Custom cursor -->
+    <div id="custom-cursor" aria-hidden="true">
+      <div id="cursor-ring"><span id="cursor-label"></span></div>
+      <div id="cursor-dot"></div>
+    </div>
+
+    <!-- =========================================================
+         BACKGROUND
+    ========================================================== -->
+
+    <div class="page-glow one"></div>
+    <div class="page-glow two"></div>
+
+    <!-- =========================================================
+         NAVIGATION
+    ========================================================== -->
+
+    <div class="portfolio-nav-wrap" id="portfolioNavWrap">
+      <nav class="portfolio-nav" aria-label="Certificate page navigation">
+        <a
+          class="nav-brand"
+          href="../../index.html"
+          target="_self"
+          aria-label="Back to portfolio home"
+        >
+          P<span>K</span>
+        </a>
+
+        <div class="nav-page">
+          <strong>04 / PROOF</strong>
+          &nbsp;&nbsp;—&nbsp;&nbsp; NON-TECHNICAL CERTIFICATES
+        </div>
+
+        <div class="nav-right">
+          <a
+            class="back-btn"
+            href="../../index.html"
+            target="_self"
+            data-cursor="button"
+            data-cursor-label="BACK"
+          >
+            <span aria-hidden="true">←</span>
+            <span>Back</span>
+          </a>
+
+          <button
+            id="themeToggle"
+            class="theme-toggle"
+            type="button"
+            aria-label="Switch to dark mode"
+            data-cursor="button"
+          >
+            <span class="theme-thumb" id="themeThumb">
+              <svg
+                class="theme-icon"
+                id="themeIcon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              ></svg>
+            </span>
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <!-- =========================================================
+         MAIN CONTENT
+    ========================================================== -->
+
+    <main class="container">
+      <!-- HEADER -->
+
+      <section class="header reveal">
+        <div class="header-code">// <span>06</span> - CERTIFICATES</div>
+
+        <h1>
+          Non-Technical
+          <span class="highlight"> Certificates </span>
+        </h1>
+
+        <p class="header-description">
+          A collection of my extracurricular achievements, martial arts
+          credentials, community service, and personal milestones beyond the
+          screen.
+        </p>
+      </section>
+
+      <!-- =====================================================
+             STATS
+        ====================================================== -->
+
+      <section class="stats reveal">
+        <div class="stat-item">
+          <div class="stat-number">4+</div>
+          <div class="stat-label">Certificates Earned</div>
+        </div>
+
+        <div class="stat-item">
+          <div class="stat-number">3+</div>
+          <div class="stat-label">Disciplines</div>
+        </div>
+
+        <div class="stat-item">
+          <div class="stat-number">2026</div>
+          <div class="stat-label">Latest Certificate</div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+             FILTERS
+        ====================================================== -->
+
+      <div class="filters reveal">
+        <button class="filter-btn active" data-filter="all">
+          All Certificates
+        </button>
+
+        <button class="filter-btn" data-filter="silambam">Silambam</button>
+
+        <button class="filter-btn" data-filter="karate">Karate</button>
+
+        <button class="filter-btn" data-filter="blood-donation">
+          Blood Donation
+        </button>
+
+        <button class="filter-btn" data-filter="sports">Sports</button>
+
+        <button class="filter-btn" data-filter="volunteering">
+          Volunteering
+        </button>
+
+        <button class="filter-btn" data-filter="other">Other</button>
+      </div>
+
+      <!-- =====================================================
+             CERTIFICATES GRID
+        ====================================================== -->
+
+      <div class="certificates-grid" id="certificatesGrid">
+        <!-- SILAMBAM -->
+        <article class="certificate-card reveal" data-category="silambam">
+          <div class="cert-image-placeholder">
+            <img
+              src="/images/silambam.png"
+              alt="Silambam Certificate Preview"
+            />
+          </div>
+
+          <div class="cert-content">
+            <span class="cert-category"> Silambam </span>
+
+            <h3 class="cert-title">Silambam Championship / Training</h3>
+
+            <div class="cert-divider"></div>
+
+            <p class="cert-issuer">Association / Academy Name</p>
+
+            <div class="cert-meta">
+              <div class="meta-item">
+                <label>Issued Date</label>
+                <span>Month Year</span>
+              </div>
+
+              <div class="meta-item">
+                <label>Level / Award</label>
+                <span>Participant / Winner</span>
+              </div>
+            </div>
+
+            <div class="cert-actions">
+              <a
+                href="/certificates/silambam.pdf"
+                download
+                class="btn btn-download"
+              >
+                ↓ Download
+              </a>
+
+              <button
+                type="button"
+                class="btn btn-view"
+                data-pdf-path="/certificates/silambam.pdf"
+                data-cert-title="Silambam Certificate"
+              >
+                View →
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- KARATE -->
+        <article class="certificate-card reveal" data-category="karate">
+          <div class="cert-image-placeholder">
+            <img src="/images/karate.png" alt="Karate Certificate Preview" />
+          </div>
+
+          <div class="cert-content">
+            <span class="cert-category"> Karate </span>
+
+            <h3 class="cert-title">Karate Belt / Tournament Certificate</h3>
+
+            <div class="cert-divider"></div>
+
+            <p class="cert-issuer">Dojo / Federation Name</p>
+
+            <div class="cert-meta">
+              <div class="meta-item">
+                <label>Issued Date</label>
+                <span>Month Year</span>
+              </div>
+
+              <div class="meta-item">
+                <label>Rank / Belt</label>
+                <span>Belt Level</span>
+              </div>
+            </div>
+
+            <div class="cert-actions">
+              <a
+                href="/certificates/karate.pdf"
+                download
+                class="btn btn-download"
+              >
+                ↓ Download
+              </a>
+
+              <button
+                type="button"
+                class="btn btn-view"
+                data-pdf-path="/certificates/karate.pdf"
+                data-cert-title="Karate Certificate"
+              >
+                View →
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- BLOOD DONATION -->
+        <article
+          class="certificate-card reveal"
+          data-category="blood-donation volunteering"
+        >
+          <div class="cert-image-placeholder">
+            <img
+              src="/images/blood-donation.png"
+              alt="Blood Donation Certificate Preview"
+            />
+          </div>
+
+          <div class="cert-content">
+            <span class="cert-category"> Blood Donation </span>
+
+            <h3 class="cert-title">Blood Donation Camp Certificate</h3>
+
+            <div class="cert-divider"></div>
+
+            <p class="cert-issuer">Hospital / Blood Bank / NSS</p>
+
+            <div class="cert-meta">
+              <div class="meta-item">
+                <label>Issued Date</label>
+                <span>Month Year</span>
+              </div>
+
+              <div class="meta-item">
+                <label>Contribution</label>
+                <span>Voluntary Donor</span>
+              </div>
+            </div>
+
+            <div class="cert-actions">
+              <a
+                href="/certificates/blood-donation.pdf"
+                download
+                class="btn btn-download"
+              >
+                ↓ Download
+              </a>
+
+              <button
+                type="button"
+                class="btn btn-view"
+                data-pdf-path="/certificates/blood-donation.pdf"
+                data-cert-title="Blood Donation Certificate"
+              >
+                View →
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- OTHER / SPORTS EXAMPLE -->
+        <article class="certificate-card reveal" data-category="sports other">
+          <div class="cert-image-placeholder">
+            <img
+              src="/images/other.png"
+              alt="Achievement Certificate Preview"
+            />
+          </div>
+
+          <div class="cert-content">
+            <span class="cert-category"> Sports / Other </span>
+
+            <h3 class="cert-title">Event / Achievement Certificate</h3>
+
+            <div class="cert-divider"></div>
+
+            <p class="cert-issuer">Organizer / Institution Name</p>
+
+            <div class="cert-meta">
+              <div class="meta-item">
+                <label>Issued Date</label>
+                <span>Month Year</span>
+              </div>
+
+              <div class="meta-item">
+                <label>Recognition</label>
+                <span>Certificate of Merit</span>
+              </div>
+            </div>
+
+            <div class="cert-actions">
+              <a
+                href="/certificates/other.pdf"
+                download
+                class="btn btn-download"
+              >
+                ↓ Download
+              </a>
+
+              <button
+                type="button"
+                class="btn btn-view"
+                data-pdf-path="/certificates/other.pdf"
+                data-cert-title="Event / Achievement Certificate"
+              >
+                View →
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- =====================================================
+             EMPTY STATE
+        ====================================================== -->
+
+      <div class="empty-state hidden" id="emptyState">
+        <p>No certificates found in this category yet.</p>
+      </div>
     </main>
+
+    <!-- =========================================================
+         PDF/IMAGE MODAL
+    ========================================================== -->
+
+    <div id="pdfModal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <span id="modalTitle" class="modal-title"> Certificate View </span>
+
+          <button
+            type="button"
+            class="close-btn"
+            id="closeModalBtn"
+            aria-label="Close certificate"
+          >
+            &times;
+          </button>
+        </div>
+
+        <div class="iframe-container" id="mediaContainer"></div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         JAVASCRIPT
+    ========================================================== -->
+
+    <script>
+      const root = document.documentElement;
+      const body = document.body;
+      const themeToggle = document.getElementById("themeToggle");
+      const themeIcon = document.getElementById("themeIcon");
+      const navWrap = document.getElementById("portfolioNavWrap");
+      const modal = document.getElementById("pdfModal");
+      const mediaContainer = document.getElementById("mediaContainer");
+      const modalTitle = document.getElementById("modalTitle");
+      const closeModalBtn = document.getElementById("closeModalBtn");
+
+      /* ========================================================
+           THEME
+        ======================================================== */
+
+      function sunIcon() {
+        return `
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2"></path>
+          <path d="M12 20v2"></path>
+          <path d="m4.93 4.93 1.41 1.41"></path>
+          <path d="m17.66 17.66 1.41 1.41"></path>
+          <path d="M2 12h2"></path>
+          <path d="M20 12h2"></path>
+          <path d="m6.34 17.66-1.41 1.41"></path>
+          <path d="m19.07 4.93-1.41 1.41"></path>
+        `;
+      }
+
+      function moonIcon() {
+        return `
+          <path d="M21 12.79A9 9 0 1 1 11.21 3
+          7 7 0 0 0 21 12.79Z"></path>
+        `;
+      }
+
+      function applyTheme(theme) {
+        const dark = theme === "dark";
+        root.classList.toggle("dark", dark);
+        root.classList.toggle("light", !dark);
+        themeIcon.innerHTML = dark ? moonIcon() : sunIcon();
+        themeToggle.setAttribute(
+          "aria-label",
+          `Switch to ${dark ? "light" : "dark"} mode`,
+        );
+        localStorage.setItem("pk-theme", theme);
+      }
+
+      const storedTheme = localStorage.getItem("pk-theme");
+      const initialTheme =
+        storedTheme === "light" || storedTheme === "dark"
+          ? storedTheme
+          : "dark";
+      applyTheme(initialTheme);
+
+      themeToggle.addEventListener("click", () => {
+        const next = root.classList.contains("dark") ? "light" : "dark";
+        applyTheme(next);
+      });
+
+      /* ========================================================
+           NAV SHRINK
+        ======================================================== */
+
+      function updateNav() {
+        navWrap.classList.toggle("shrunk", window.scrollY > 80);
+      }
+
+      window.addEventListener("scroll", updateNav, { passive: true });
+      updateNav();
+
+      /* ========================================================
+           CUSTOM CURSOR
+        ======================================================== */
+
+      if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        const wrap = document.getElementById("custom-cursor");
+        const dot = document.getElementById("cursor-dot");
+        const ring = document.getElementById("cursor-ring");
+        const labelEl = document.getElementById("cursor-label");
+
+        const target = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+        const pos = { ...target };
+
+        window.addEventListener(
+          "mousemove",
+          (e) => {
+            target.x = e.clientX;
+            target.y = e.clientY;
+            wrap.style.opacity = "1";
+
+            const el = e.target.closest("[data-cursor], a, button");
+            const mode = el ? el.dataset.cursor || "button" : "default";
+            const label = el ? el.dataset.cursorLabel || "" : "";
+
+            const size =
+              mode === "default" ? 34 : mode === "text" ? 12 : label ? 60 : 42;
+            ring.style.width = size + "px";
+            ring.style.height = size + "px";
+            ring.style.background =
+              mode === "default"
+                ? "transparent"
+                : "color-mix(in srgb, var(--accent) 12%, transparent)";
+            dot.style.opacity = mode === "default" ? "1" : "0";
+            labelEl.textContent = label;
+          },
+          { passive: true },
+        );
+
+        window.addEventListener("mouseleave", () => (wrap.style.opacity = "0"));
+        window.addEventListener("mouseenter", () => (wrap.style.opacity = "1"));
+
+        function loop() {
+          pos.x += (target.x - pos.x) * 0.18;
+          pos.y += (target.y - pos.y) * 0.18;
+          dot.style.transform = `translate3d(${target.x}px, ${target.y}px, 0) translate(-50%, -50%)`;
+          ring.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0) translate(-50%, -50%)`;
+          requestAnimationFrame(loop);
+        }
+        loop();
+      }
+
+      /* ========================================================
+           REVEAL ANIMATION
+        ======================================================== */
+
+      const reveals = document.querySelectorAll(".reveal");
+
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -60px 0px" },
+      );
+
+      reveals.forEach((element, index) => {
+        element.style.transitionDelay = `${Math.min(index * 45, 280)}ms`;
+        revealObserver.observe(element);
+      });
+
+      /* ========================================================
+           CERTIFICATE CARD TILT
+        ======================================================== */
+
+      document.querySelectorAll(".certificate-card").forEach((card) => {
+        card.addEventListener("mousemove", (event) => {
+          const rect = card.getBoundingClientRect();
+          const x = (event.clientX - rect.left) / rect.width;
+          const y = (event.clientY - rect.top) / rect.height;
+          const rotateY = (x - 0.5) * 5.5;
+          const rotateX = (0.5 - y) * 5.5;
+
+          card.style.setProperty("--mx", `${x * 100}%`);
+          card.style.setProperty("--my", `${y * 100}%`);
+          card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
+        });
+
+        card.addEventListener("mouseleave", () => {
+          card.style.transform =
+            "perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0)";
+        });
+      });
+
+      /* ========================================================
+           FILTERS
+        ======================================================== */
+
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      const certificateCards = document.querySelectorAll(".certificate-card");
+      const emptyState = document.getElementById("emptyState");
+
+      filterBtns.forEach((button) => {
+        button.addEventListener("click", function () {
+          filterBtns.forEach((btn) => btn.classList.remove("active"));
+          this.classList.add("active");
+
+          const filterValue = this.getAttribute("data-filter");
+          let visibleCount = 0;
+
+          certificateCards.forEach((card) => {
+            const category = card.getAttribute("data-category");
+            const show =
+              filterValue === "all" ||
+              category.split(/\s+/).includes(filterValue);
+
+            if (show) {
+              card.classList.remove("hidden");
+              visibleCount++;
+            } else {
+              card.classList.add("hidden");
+            }
+          });
+
+          emptyState.classList.toggle("hidden", visibleCount !== 0);
+        });
+      });
+
+      /* ========================================================
+           DYNAMIC PDF & IMAGE MODAL LOGIC
+        ======================================================== */
+
+      function openPdfModal(pdfPath, certificateTitle) {
+        modalTitle.textContent = certificateTitle;
+        mediaContainer.innerHTML = "";
+
+        if (pdfPath.match(/\.(jpeg|jpg|gif|png)$/i)) {
+          const img = document.createElement("img");
+          img.src = pdfPath;
+          img.style.width = "100%";
+          img.style.height = "100%";
+          img.style.objectFit = "contain";
+          img.style.display = "block";
+          mediaContainer.appendChild(img);
+        } else {
+          const embed = document.createElement("embed");
+          embed.src = pdfPath + "#toolbar=0&view=FitH";
+          embed.type = "application/pdf";
+          embed.style.width = "100%";
+          embed.style.height = "100%";
+          embed.style.border = "0";
+          embed.style.backgroundColor = "#fff";
+          mediaContainer.appendChild(embed);
+        }
+
+        modal.classList.remove("hidden");
+        body.style.overflow = "hidden";
+      }
+
+      function closePdfModal() {
+        modal.classList.add("hidden");
+        mediaContainer.innerHTML = "";
+        body.style.overflow = "";
+      }
+
+      closeModalBtn.addEventListener("click", closePdfModal);
+
+      modal.addEventListener("click", (event) => {
+        if (event.target === modal) {
+          closePdfModal();
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !modal.classList.contains("hidden")) {
+          closePdfModal();
+        }
+      });
+
+      document.querySelectorAll(".btn-view").forEach((btn) => {
+        btn.addEventListener("click", (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+
+          const pdfPath = btn.getAttribute("data-pdf-path");
+          const certTitle = btn.getAttribute("data-cert-title");
+
+          openPdfModal(pdfPath, certTitle);
+        });
+      });
+    </script>
   </body>
 </html>
