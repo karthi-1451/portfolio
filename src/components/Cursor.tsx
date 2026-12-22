@@ -5,13 +5,14 @@ export default function Cursor({ hue }: { hue: string }) {
   const dot = useRef<HTMLDivElement>(null);
   const ring = useRef<HTMLDivElement>(null);
   const [label, setLabel] = useState<string | null>(null);
-  const [mode, setMode] = useState<"default" | "button" | "card" | "image" | "text">(
-    "default",
-  );
+  const [mode, setMode] = useState<
+    "default" | "button" | "card" | "image" | "text"
+  >("default");
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches)
+      return;
     document.documentElement.classList.add("cursor-none-desktop");
 
     const target = { x: innerWidth / 2, y: innerHeight / 2 };
@@ -69,7 +70,7 @@ export default function Cursor({ hue }: { hue: string }) {
           height: size,
           border: `1px solid ${hue}`,
           background: mode === "default" ? "transparent" : `${hue}1f`,
-          backdropFilter: mode === "image" ? "invert(1)" : undefined,
+          backdropFilter: mode === "image" ? "blur(4px)" : undefined,
           boxShadow: `0 0 26px -6px ${hue}`,
           transition:
             "width 380ms cubic-bezier(.16,1,.3,1), height 380ms cubic-bezier(.16,1,.3,1), background 380ms, border-color 380ms",
