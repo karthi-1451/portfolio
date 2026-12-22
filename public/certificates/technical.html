@@ -114,6 +114,61 @@
           color 0.35s ease;
 
         cursor: none;
+        @media (hover: none), (pointer: coarse), (max-width: 767px) {
+          body {
+            cursor: auto;
+          }
+          #custom-cursor {
+            display: none;
+          }
+        }
+
+        #custom-cursor {
+          pointer-events: none;
+          position: fixed;
+          inset: 0;
+          z-index: 9999;
+          opacity: 0;
+          transition: opacity 300ms;
+        }
+
+        #cursor-ring {
+          position: fixed;
+          left: 0;
+          top: 0;
+          width: 34px;
+          height: 34px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border-radius: 9999px;
+          border: 1px solid var(--accent, #38bdf8); /* Replace with your exact hue variable/color */
+          background: transparent;
+          box-shadow: 0 0 26px -6px var(--accent, #38bdf8);
+          transition:
+            width 380ms cubic-bezier(0.16, 1, 0.3, 1),
+            height 380ms cubic-bezier(0.16, 1, 0.3, 1),
+            background 380ms,
+            border-color 380ms;
+        }
+
+        #cursor-label {
+          font-size: 9px;
+          text-transform: uppercase;
+          letter-spacing: 0.2em;
+          color: var(--accent, #38bdf8);
+        }
+
+        #cursor-dot {
+          position: fixed;
+          left: 0;
+          top: 0;
+          width: 5px;
+          height: 5px;
+          border-radius: 9999px;
+          background: var(--accent, #38bdf8);
+          transition: opacity 300ms;
+        }
       }
 
       /* =========================================================
@@ -1393,6 +1448,10 @@
   </head>
 
   <body>
+    <div id="custom-cursor" aria-hidden="true">
+      <div id="cursor-ring"><span id="cursor-label"></span></div>
+      <div id="cursor-dot"></div>
+    </div>
     <!-- =========================================================
          BACKGROUND
     ========================================================== -->
@@ -1580,6 +1639,49 @@
                 class="btn btn-view"
                 data-pdf-path="/certificates/python.pdf"
                 data-cert-title="The Joy of Computing using Python"
+              >
+                View →
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="certificate-card reveal" data-category="Electronics">
+          <div class="cert-image-placeholder">
+            <img src="/images/embedded.png" alt="embedded Certificate Preview" />
+          </div>
+
+          <div class="cert-content">
+            <span class="cert-category"> Electronics </span>
+
+            <h3 class="cert-title">Embedded Systems</h3>
+
+            <div class="cert-divider"></div>
+
+            <p class="cert-issuer">Simplilearn SkillUP</p>
+
+            <div class="cert-meta">
+              <div class="meta-item">
+                <label>Issued Date</label>
+                <span>8th Dec 2026</span>
+              </div>
+
+            </div>
+
+            <div class="cert-actions">
+              <a
+                href="/certificates/embedded.pdf"
+                download
+                class="btn btn-download"
+              >
+                ↓ Download
+              </a>
+
+              <button
+                type="button"
+                class="btn btn-view"
+                data-pdf-path="/certificates/embedded.pdf"
+                data-cert-title="Embedded Systems"
               >
                 View →
               </button>
@@ -2263,6 +2365,47 @@
           openPdfModal(pdfPath, certTitle);
         });
       });
+      if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        const wrap = document.getElementById("custom-cursor");
+        const dot = document.getElementById("cursor-dot");
+        const ring = document.getElementById("cursor-ring");
+        const labelEl = document.getElementById("cursor-label");
+
+        const target = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+        const pos = { ...target };
+
+        window.addEventListener(
+          "mousemove",
+          (e) => {
+            target.x = e.clientX;
+            target.y = e.clientY;
+            wrap.style.opacity = "1";
+
+            const el = e.target.closest("[data-cursor], a, button");
+            const mode = el ? el.dataset.cursor || "button" : "default";
+            const label = el ? el.dataset.cursorLabel || "" : "";
+
+            const size =
+              mode === "default" ? 34 : mode === "text" ? 12 : label ? 60 : 42;
+            ring.style.width = size + "px";
+            ring.style.height = size + "px";
+            ring.style.background =
+              mode === "default" ? "transparent" : "rgba(56, 189, 248, 0.12)";
+            dot.style.opacity = mode === "default" ? "1" : "0";
+            labelEl.textContent = label;
+          },
+          { passive: true },
+        );
+
+        function loop() {
+          pos.x += (target.x - pos.x) * 0.18;
+          pos.y += (target.y - pos.y) * 0.18;
+          dot.style.transform = `translate3d(${target.x}px, ${target.y}px, 0) translate(-50%, -50%)`;
+          ring.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0) translate(-50%, -50%)`;
+          requestAnimationFrame(loop);
+        }
+        loop();
+      }
     </script>
   </body>
 </html>
